@@ -77,7 +77,7 @@ On 2026-11-23 there are **34 listings**, ids 35, 33, 32, …, 1 (id 34 was delet
 ## 4. HOW TO ADD A NEW LISTING
 
 ### Step-by-step
-1. **Pick the next id.** Use the highest id ever used + 1. The highest id so far is **48**, and **34 was deleted, so never reuse 34**. The next new listing is **49**.
+1. **Pick the next id.** Use the highest id ever used + 1. The highest id so far is **49**, and **34 was deleted, so never reuse 34**. The next new listing is **50**.
 2. **Pick a photo folder name (slug).** Short, lowercase Latin, hyphens, no spaces, unique. Existing examples: `6mikr-13`, `5mikr-12`, `denj-haus`, `grand-garden-7`, `6mikr-14-turees` (rental). Pattern used for old apartment blocks: `<микр number>mikr-<building number>`.
 3. **Prepare photos.**
    - Name them `1.jpg`, `2.jpg`, `3.jpg`, … in display order. **`1.jpg` is the cover photo on the card**, so put the best interior photo first.
