@@ -217,3 +217,15 @@ There is no "sold" flag in the code. Marking a listing as sold without deleting 
 - Some listing details are still unconfirmed (e.g. m² unknown for several listings, one exterior-only photo for #35); check with Zolboo before "fixing" them.
 - The repo is ~43 MB of photos. GitHub Pages has a 1 GB site limit, so there is room, but always resize photos (1400 px / 560 px) before adding them.
 - Call (`tel:`) and Viber links work on the GitHub Pages site but did not work reliably inside the claude.ai artifact viewer; that's why the phone number is also shown with a "Хуулах" (copy) button.
+
+---
+
+## 9. 3D map page (`map/`)
+
+- **Live URL:** https://zolboo1313.github.io/etulhudluh/map/ (added 2026-12-27). The main page does not depend on it.
+- **Listings come from the main `index.html`.** The map fetches `../index.html` on load and reads the `LISTINGS` array, so a listing is added, edited or removed in one place only (sections 4 and 5). Keep the line `const LISTINGS = [` and the closing `];` at the start of its own line, or the map can't find the data. Photos are the same `zurag/` and `zurag-s/` files.
+- **Positions are in `map/places.json`**, keyed by listing id: `"b"` is a building's index in `city.js`, or `"x"`/`"z"` are metres east/south of 49.030 N, 104.0475 E. `"near"` marks an unconfirmed position. `rooms` lists room counts for multi-unit listings, so the room filter finds them.
+- A new listing whose `area_name` starts like `5-р микр, 13-р байр` is matched to its building automatically when the map knows exactly one such block. Any other new listing appears only in the map's list until it gets an entry in `places.json`.
+- **Direct link to one listing on the map:** `/map/#zar-<id>`. Opened listings are counted in GoatCounter as `/map/zar/<id>`.
+- `three.js` is the three.js r160 library, `city.js` is the packed city data (© OpenStreetMap contributors, ODbL; keep the credit on the page), `cover.jpg` is the link preview image.
+- The per-m² rule applies here too: the total is never calculated or shown.
