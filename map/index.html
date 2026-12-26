@@ -138,7 +138,9 @@ h1,#ask h2,#pop h2,#load b{font-family:var(--hd);font-weight:800;letter-spacing:
 #pop{animation:none}#pop.new{animation:in .3s .12s backwards}
 #pop .shot{position:relative;margin:-14px -14px 12px;height:158px;background:#142542;overflow:hidden;cursor:pointer;border:0;border-radius:20px 20px 0 0;display:block;width:calc(100% + 28px);padding:0}#pop .shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}#pop .shot:hover img{transform:scale(1.05)}
 #pop .shot::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(#14254200,#142542d0)}#pop .shot b{position:absolute;z-index:1;left:12px;bottom:9px;font-size:14px;font-weight:600;color:#fff}
-#pop .shot+h2{margin-right:0}#pop .x{z-index:2;right:8px;top:8px;width:40px;min-height:40px;height:40px;border-radius:50%;background:#142542c0;color:#fff;font-size:22px;line-height:1}
+#pop .shot+h2{margin-right:0}#pop .act .chat{display:grid;place-items:center;min-height:48px;border-radius:13px;color:#fff;font-weight:700;text-decoration:none;background:linear-gradient(180deg,#3d9bff,#0a6cf0);box-shadow:inset 0 1px 0 #ffffff66,0 6px 18px #0a6cf055}#pop .act small{font-size:13px;line-height:1.3;color:var(--mut);margin-top:-2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}#pop .act .duo a,#pop .act .duo button{min-height:44px;padding:0 6px;background:#ffffff14;border:0;box-shadow:inset 0 0 0 1px #ffffff33;color:var(--ink);font-weight:600}
+#pop .x{z-index:2;right:8px;top:8px;width:40px;min-height:40px;height:40px;border-radius:50%;background:#142542c0;color:#fff;font-size:22px;line-height:1}
 @media(max-width:760px){#pop .shot{height:112px;margin:-12px -12px 10px;width:calc(100% + 24px)}#side{border-radius:18px}}
 #ph{border-radius:0;width:100vw;height:100%;max-width:none;max-height:none;margin:0;padding:0;background:#0d1a2b;color:#fff;overflow:hidden}
 #phs{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}#phs img{flex:none;width:100%;height:100%;object-fit:contain;scroll-snap-align:center;scroll-snap-stop:always}
@@ -389,7 +391,7 @@ function shadow(){const d=cam.position.distanceTo(ctl.target),r=Math.max(260,Mat
 
 /* ---------- Зар, хадгалалт ---------- */
 const TY={apt:['Орон сууц','--apt','#e4461b'],house:['Хашаа байшин','--house','#0a9a63'],land:['Газар','--land','#2f66e8'],biz:['Барилга, талбай','--biz','#a8571c'],gar:['Гараж, зогсоол','--gar','#5a6e78']};
-const packs={},PHONE='8836 0522',ADMIN=false;
+const packs={},PHONE='8836 0522',CHAT='61580602703697',SITE='https://zolboo1313.github.io/etulhudluh/map/',ADMIN=false;
 let list=[],edits={},spots={},db=null;
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
 const good=l=>l&&TY[l.type]&&isFinite(l.price)&&(B[l.b]||(isFinite(l.x)&&isFinite(l.z)));
@@ -435,16 +437,17 @@ function popup(){const o=$('#pop');o.hidden=guide||!(selL||selB||selG);{const k=
  if(selL){const l=selL,b=B[l.b],n=l.ph?l.ph.length:0;
   if(n){const g=el('button',null,'shot'),i=pic(COVER[l.id],l.title);g.type='button';g.append(i,el('b',(l.rent?'Түрээс, ':'')+TY[l.type][0]));g.onclick=()=>photos(l);o.append(g);album(l).then(a=>{if(a[0])i.src=a[0]}).catch(()=>{})}
   o.append(el('h2',cost(l)));if(l.pn)o.append(el('p',l.pn,'pn'));
-  o.append(rows([['Хаяг',l.area_name],['Өрөө',l.rooms],['Талбай',l.area?l.area+' м²':''],['Давхар',flo(l)],['Зар',l.n?'#'+l.n:'']]));
+  o.append(rows([['Хаяг',l.area_name],['Өрөө',l.rooms],['Талбай',l.area?l.area+' м²':''],['Давхар',flo(l)],['Зар',l.n?'#'+l.n:''],['Утас',l.phone||PHONE]]));
   if(n)act.append(btn('Зураг үзэх ('+n+')',()=>photos(l),'go'));
-  const c=el('a','Залгах '+(l.phone||PHONE),'call');c.href='tel:'+(l.phone||PHONE).replace(/[^+0-9]/g,'');act.append(c);
+  const ch=el('a','Messenger-ээр бичих','chat');ch.href='https://m.me/'+CHAT;ch.target='_blank';ch.rel='noopener';ch.onclick=()=>{navigator.clipboard?.writeText('Сайн байна уу? '+(l.n?'#'+l.n+' ':'')+'зарын талаар асуух гэсэн юм. '+(l.area_name||l.title)+', '+cost(l)+(l.n?' '+SITE+'#zar-'+l.n:'')).then(()=>toast('Зарын мэдээлэл хуулагдлаа. Чатандаа буулгаад явуулаарай.')).catch(()=>{});window.goatcounter?.count?.({path:'/map/chat/'+(l.n||''),title:l.title,event:true})};act.append(ch,el('small','Дарахад зарын мэдээлэл хуулагдана. Чатандаа буулгаад явуулаарай.'));
+  const du=el('div',null,'duo'),c=el('a','Залгах','call');c.href='tel:'+(l.phone||PHONE).replace(/[^+0-9]/g,'');c.setAttribute('aria-label','Залгах '+(l.phone||PHONE));du.append(c);act.append(du);
   const m=el('div',null,'more');m.hidden=true;m.append(el('p',l.title));
   if(l.near)m.append(el('p',l.nn||'Хотхон нь энд байгаа. Яг аль байр болохыг утсаар лавлаарай.','note'));if(!has(l))m.append(el('p','Байршлыг зураг дээр хараахан заагаагүй.','note'));
   for(const[t,rs]of l.units||[]){m.append(el('h2',t));const u=el('div',null,'un');u.append(...[l.uh[0],'Давхар','м²',l.uh[1]].map(q=>el('b',q)),...rs.flat().map(q=>el('span',q)));m.append(u)}
   if(l.note)m.append(el('p',l.note,'txt'));const s=el('div',null,'stack2');if(b)s.append(btn('Байрны мэдээлэл',()=>openB(b,false)));
   if(ADMIN&&l.n)s.append(btn(has(l)?'Байршлыг засах':'Байршил заах',()=>startGuide([l])));
   if(ADMIN&&!l.n){s.append(btn('Зар засах',()=>ask(l)));let sure=false;const q=btn('Зар устгах',async()=>{if(!sure){sure=true;q.textContent='Дахин дарж устгана';return}try{await del(l.id);shut()}catch(e){denied(e)}});s.append(q)}m.append(s);
-  const t=btn('Тайлбар унших',()=>{m.hidden=!m.hidden;t.textContent=m.hidden?'Тайлбар унших':'Тайлбар хураах';dirty=true});act.append(t);o.append(act,m)}
+  const t=btn('Тайлбар',()=>{m.hidden=!m.hidden;t.textContent=m.hidden?'Тайлбар':'Хураах';dirty=true});du.append(t);o.append(act,m)}
  else if(selB){const b=selB,ls=all().filter(l=>l.b===b.i);o.append(el('h2',bname(b)),rows([['Төрөл',KN[b.k]],['Хороолол',b.zone],['Давхар',b.k=='ger'?'':b.lv+(b.known?'':' (тооцоолсон)')]]));
   if(ls.length)o.append(...ls.map(card));else o.append(el('p','Одоогоор зар алга.','pn'));
   if(ADMIN){act.append(btn('Энд зар нэмэх',()=>ask(null,{b:b.i})),btn('Нэр, давхрыг засах',()=>{$('#b-name').value=b.name;$('#b-lv').value=b.lv;$('#bdlg').showModal()}));act.style.marginTop='10px';o.append(act)}}

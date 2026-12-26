@@ -195,7 +195,8 @@ const AGENT = {
   title: "Үл хөдлөх хөрөнгийн агент",
   phone: "8836 0522",
   viber: "97688360522",          // улсын код + дугаар, хоосон зай байхгүй
-  facebook: "https://www.facebook.com/AgentZolboo",
+  facebook: "https://www.facebook.com/profile.php?id=61580602703697",   // хувийн профайл
+  messenger: "61580602703697",   // Messenger чат: m.me/<энэ дугаар>
   email: ""
 };
 
@@ -586,6 +587,8 @@ const ICON = {
   fb: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v7h4v-7H16l.6-4h-3.1V9c0-.6.4-1 1-1z"/></svg>'
 };
 const telHref = () => "tel:" + AGENT.phone.replace(/\s/g, "");
+const chatHref = () => "https://m.me/" + AGENT.messenger;
+const chatText = l => `Сайн байна уу? #${l.id} зарын талаар асуух гэсэн юм. ${l.area_name} ${location.href.split("#")[0]}#zar-${l.id}`;   // чат нээхэд хуулагдана
 const viberHref = () => "viber://chat?number=%2B" + AGENT.viber;
 
 /* ---------- list view ---------- */
@@ -708,7 +711,7 @@ function renderDetail(l){
       </aside>
     </div>
   </div>
-  <div class="mbar"><a class="btn btn-call" href="${telHref()}">${ICON.phone}${esc(AGENT.phone)}</a><a class="btn btn-viber" href="${viberHref()}">${ICON.viber}Viber</a></div>`;
+  <div class="mbar"><a class="btn btn-call" href="${telHref()}">${ICON.phone}${esc(AGENT.phone)}</a><a class="btn btn-fb" data-chat href="${chatHref()}" target="_blank" rel="noopener">${ICON.viber}Messenger</a></div>`;
   document.body.classList.add("has-mbar");
   const show = i => { cur = (i + ph.length) % ph.length; $("#gimg").src = ph[cur]; $("#gcount").textContent = `${cur+1} / ${ph.length}`;
     document.querySelectorAll(".thumbs button").forEach((b,j)=>b.setAttribute("aria-current", j===cur)); };
@@ -719,6 +722,7 @@ function renderDetail(l){
   g.addEventListener("touchstart", e => sx = e.touches[0].clientX, {passive:true});
   g.addEventListener("touchend", e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); sx = null; });
   bindCopy();
+  document.querySelectorAll("[data-chat]").forEach(a => a.onclick = () => { navigator.clipboard?.writeText(chatText(l)).catch(() => {}); });
   window.scrollTo(0,0);
 }
 function contactBox(l){
@@ -727,8 +731,9 @@ function contactBox(l){
     <div class="phone"><strong>${esc(AGENT.phone)}</strong><button class="copy" type="button" data-copy="${esc(AGENT.phone)}">Хуулах</button></div>
     <div class="cta">
       <a class="btn btn-call" href="${telHref()}">${ICON.phone}Залгах</a>
-      <div class="cta2"><a class="btn btn-viber" href="${viberHref()}">${ICON.viber}Viber</a><a class="btn btn-fb" href="${esc(AGENT.facebook)}" target="_blank" rel="noopener">${ICON.fb}Facebook</a></div>
+      <div class="cta2"><a class="btn btn-viber" href="${viberHref()}">${ICON.viber}Viber</a><a class="btn btn-fb" data-chat href="${chatHref()}" target="_blank" rel="noopener">${ICON.viber}Messenger</a></div>
     </div>
+    <p class="note">Messenger дарахад зарын мэдээлэл хуулагдана. Чатандаа буулгаад явуулаарай.</p>
     <p class="note">Залгах товч ажиллахгүй бол дээрх дугаарыг хуулж аваад залгана уу.</p>
     <p class="note">Залгахдаа <b>зарын дугаар #${l.id}</b> гэж хэлбэл таны сонирхсон байрыг шууд мэднэ.</p>
   </div>`;

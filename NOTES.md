@@ -11,7 +11,7 @@ These notes describe the repository as it was on 2026-11-23 (latest commit `0810
 - **Hosting:** GitHub Pages, served straight from the repository (the `.nojekyll` file at the root tells Pages to serve the files as they are). The publishing source is believed to be the `main` branch, root folder **(not verifiable from the repo: it is a GitHub setting, see section 6)**.
 - **Live URL:** https://zolboo1313.github.io/etulhudluh/
 - **Domain:** the name "Etulhudluh.mn" is only the site's brand name at the moment. There is **no `CNAME` file**, so no custom domain is connected; the site lives on the `github.io` address above.
-- **Agent contact (as stored in the site):** phone 8836 0522, Viber 97688360522, Facebook https://www.facebook.com/AgentZolboo.
+- **Agent contact (as stored in the site):** phone 8836 0522, Viber 97688360522, Messenger and Facebook: Zolboo's personal profile, id 61580602703697 (`AGENT.messenger`, and `CHAT` in `map/index.html`). The old page AgentZolboo is no longer linked. Tapping Messenger copies the listing number and link for the visitor to paste.
 
 ---
 
